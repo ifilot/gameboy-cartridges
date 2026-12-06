@@ -3,8 +3,8 @@ PartNo    U1;
 Date      2026-12-05;
 Revision  01;
 Designer  ifilot;
-Company   kakuro-gb;
-Assembly  gb-cart;
+Company   gameboy-cartridges;
+Assembly  gb-cart-atf1502 rev 1;
 Location  U1;
 Device    f1502isptqfp44;
 

@@ -7,10 +7,10 @@ Writable Game Boy cartridges with SST39SF0x0 flash. Write them with the
 [Gameboy Cartridge Reader](https://github.com/ifilot/gameboy-cartridge-reader)
 and its [GUI and command-line tools](https://github.com/ifilot/gameboy-cartridge-reader-gui).
 
-| Cartridge | ROM | Mapper | Write with |
-|---|---|---|---|
-| [gb-cart-sst39sf010](gb-cart-sst39sf010/) | 32 KiB, ROM only | none | GUI |
-| [gb-cart-atf1502](gb-cart-atf1502/) | up to 512 KiB, 32 banks | ATF1502AS CPLD | `cartflash` |
+| Cartridge | ROM | Mapper | Write with | Current |
+|---|---|---|---|---|
+| [gb-cart-sst39sf010](gb-cart-sst39sf010/) | 32 KiB, ROM only | none | GUI | board rev 4 |
+| [gb-cart-atf1502](gb-cart-atf1502/) | up to 512 KiB, 32 banks | ATF1502AS CPLD | `cartflash` | board rev 1, CPLD 1.0.0 |
 
 ## gb-cart-sst39sf010: 32 KiB, no mapper
 
@@ -84,3 +84,20 @@ On a Game Boy, the test ROM runs these checks and ends with ALL OK:
   fingers gave unreliable contacts that changed with every insertion.
 * The cartridge measured 4.2 V on the reader, below the 4.5 V minimum of the
   flash and the CPLD. It works, but the cause has not been found yet.
+
+## Versioning
+
+* **Boards** have a revision number (rev 1, rev 2, ...) on the silkscreen
+  and in the KiCad title block. Every board that goes to the fab gets the
+  next number, however small the change; the commit with its Gerbers is
+  tagged `<cartridge>-revN` (`sst39sf010-rev4`, `atf1502-rev1`).
+* **CPLD logic** has a [semantic version](https://semver.org/) (`Revision`
+  in the `.pld` header) with the memory map as its interface: MAJOR when
+  something games or the flasher rely on changes, MINOR for a compatible
+  addition, PATCH for a fix. Tagged `atf1502-cpld-vX.Y.Z`; the test ROM
+  shares it and shows the major version it tests.
+
+Each cartridge has a changelog that lists its board revisions and, for the
+ATF1502, which board revisions each CPLD version fits (its pin assignment
+follows the board): [gb-cart-sst39sf010](gb-cart-sst39sf010/CHANGELOG.md),
+[gb-cart-atf1502](gb-cart-atf1502/CHANGELOG.md).

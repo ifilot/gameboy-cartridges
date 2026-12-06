@@ -28,6 +28,9 @@
 #define COUNTER   ((volatile uint8_t *)0x7000)   /* sector for the boot count */
 #define SECTOR    4096u
 
+/* The CPLD memory map this ROM tests: its MAJOR version (gbflash.pld). */
+#define CPLD_MAJOR "1"
+
 /* Shared with flash.s */
 volatile uint8_t fl_cmd, fl_data, fl_status;
 volatile uint16_t fl_addr;
@@ -185,8 +188,8 @@ static void boot_counter(void)
 
 void main(void)
 {
-    printf("GB-CART TEST");
-    gotoxy(0, 2);
+    printf("GB-CART TEST\nfor CPLD " CPLD_MAJOR ".x");
+    gotoxy(0, 3);
     if (flash_code_size > sizeof ram_code) {
         printf("flash code too big\n");
         return;

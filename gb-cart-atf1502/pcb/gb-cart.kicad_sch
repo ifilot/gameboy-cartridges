@@ -5,9 +5,9 @@
 	(uuid "6b52d285-036e-4eee-a4a7-86341254cd41")
 	(paper "A4")
 	(title_block
-		(title "Gameboy Cartridge 32k")
-		(date "2024-03-23")
-		(rev "4")
+		(title "Gameboy Cartridge 512k (ATF1502AS)")
+		(date "2026-11-20")
+		(rev "1")
 	)
 	(lib_symbols
 		(symbol "CPLD_Microchip:ATF1502ASL-xAx44"
