@@ -10,7 +10,7 @@ and its [GUI and command-line tools](https://github.com/ifilot/gameboy-cartridge
 | Cartridge | ROM | Mapper | Write with |
 |---|---|---|---|
 | [gb-cart-sst39sf010](gb-cart-sst39sf010/) | 32 KiB, ROM only | none | GUI |
-| [gb-cart-atf1502](gb-cart-atf1502/) | up to 512 KiB, 32 banks | ATF1502AS CPLD | `cartflash.py` |
+| [gb-cart-atf1502](gb-cart-atf1502/) | up to 512 KiB, 32 banks | ATF1502AS CPLD | `cartflash` |
 
 ## gb-cart-sst39sf010: 32 KiB, no mapper
 
@@ -60,7 +60,7 @@ Program `gbflash.jed` into the ATF1502AS over JTAG. The test ROM needs
 
 ```sh
 make testrom GBDK_HOME=~/gbdk       # -> build/testrom.gb (512 KiB, MBC1)
-python cartflash.py flash build/testrom.gb
+cartflash flash build/testrom.gb   # from gameboy-cartridge-reader-gui
 ```
 
 ### Test ROM
