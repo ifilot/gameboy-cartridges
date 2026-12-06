@@ -1,0 +1,61 @@
+Name      gbflash;
+PartNo    U1;
+Date      2026-12-05;
+Revision  01;
+Designer  ifilot;
+Company   kakuro-gb;
+Assembly  gb-cart;
+Location  U1;
+Device    f1502isptqfp44;
+
+ORDER: RESET_N, %1, WR_N, %1, AUDIO_N, %2, A15, A14, A13, A12, A11, %2,
+       D4, D3, D2, D1, D0, %2, FA18, FA17, FA16, FA15, FA14, %2, FWE_N;
+
+VECTORS:
+/* power-on reset, read 0x0000 and 0x4000 */
+0 1 1  0 0 0 0 0  00000  LLLLL H
+1 1 1  0 0 0 0 0  00000  LLLLL H
+1 1 1  0 1 0 0 0  00000  LLLLH H   /* bank 0 reads as bank 1        */
+/* write 0x1F to 0x2000: register only, flash WE# stays high */
+1 0 1  0 0 1 0 0  11111  LLLLL H
+1 1 1  0 0 1 0 0  11111  LLLLL H
+1 1 1  0 1 0 0 0  00000  HHHHH H   /* 0x4000 -> bank 31             */
+1 1 1  0 0 0 0 0  00000  LLLLL H   /* 0x0000 -> bank 0              */
+/* flash unlock writes reach the flash and leave the bank alone */
+1 0 1  0 1 0 1 0  01010  HHHHH L   /* 0x5555 <- AA: WE# low         */
+1 1 1  0 1 0 1 0  01010  HHHHH H
+1 0 1  0 0 1 0 1  10101  LLLLL L   /* 0x2AAA <- 55: WE# low         */
+1 1 1  0 0 1 0 1  10101  LLLLL H
+1 1 1  0 1 0 0 0  00000  HHHHH H   /* still bank 31                 */
+/* writes to 0x0000, 0x2800, 0x3000, 0x6000 go to the flash only */
+1 0 1  0 0 0 0 0  00010  LLLLL L
+1 1 1  0 0 0 0 0  00010  LLLLL H
+1 0 1  0 0 1 0 1  00010  LLLLL L
+1 1 1  0 0 1 0 1  00010  LLLLL H
+1 0 1  0 0 1 1 0  00010  LLLLL L
+1 1 1  0 0 1 1 0  00010  LLLLL H
+1 0 1  0 1 1 0 0  00010  HHHHH L
+1 1 1  0 1 1 0 0  00010  HHHHH H
+/* write 0x02 to 0x2700 (top of the window) -> bank 2 */
+1 0 1  0 0 1 0 0  00010  LLLLL H
+1 1 1  0 0 1 0 0  00010  LLLLL H
+1 1 1  0 1 1 1 1  00000  LLLHL H   /* 0x7800 -> bank 2              */
+/* write 0x00 -> bank 0 reads as 1 */
+1 0 1  0 0 1 0 0  00000  LLLLL H
+1 1 1  0 0 1 0 0  00000  LLLLL H
+1 1 1  0 1 0 0 0  00000  LLLLH H
+/* write 0x0E -> bank 14 */
+1 0 1  0 0 1 0 0  01110  LLLLL H
+1 1 1  0 0 1 0 0  01110  LLLLL H
+1 1 1  0 1 0 0 0  00000  LHHHL H
+/* writes above 0x7FFF never reach the flash */
+1 0 1  1 0 1 0 0  00000  LLLLL H   /* 0xA000                        */
+1 0 1  1 0 1 0 0  11111  LLLLL H
+1 1 1  1 0 1 0 0  11111  LLLLL H
+1 1 1  0 1 0 0 0  00000  LHHHL H   /* 0xA000 write did not set bank */
+/* AUDIO low (external flasher) drives WE# anywhere */
+1 1 0  0 1 0 0 0  00000  LHHHL L
+1 1 0  1 0 0 0 0  00000  LLLLL L
+1 1 1  0 1 0 0 0  00000  LHHHL H
+/* reset clears the register */
+0 1 1  0 1 0 0 0  00000  LLLLH H
