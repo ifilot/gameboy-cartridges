@@ -24,12 +24,9 @@ fits.
 The first board: an ATF1502AS (TQFP-44) as the mapper, an SST39SF010, 020
 or 040 (TSOP-32, up to 512 KiB), and a 2x3 JTAG header for the CPLD.
 
-Known issues:
-
-- The edge fingers are bare copper: the contacts were unreliable and changed
-  with every insertion. Rev 2 needs gold fingers (ENIG or hard gold).
-- The cartridge measured 4.2 V on the reader, below the 4.5 V minimum of the
-  flash and the CPLD. It works; the cause has not been found yet.
+Known issue: the edge fingers are bare copper, and the contacts were
+unreliable and changed with every insertion. Rev 2 needs gold fingers (ENIG
+or hard gold).
 
 Planned for rev 2: gold edge fingers and "rev2" on the silkscreen.
 

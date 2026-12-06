@@ -82,8 +82,6 @@ On a Game Boy, the test ROM runs these checks and ends with ALL OK:
 
 * Order the PCB with gold edge fingers (ENIG or hard gold). Bare copper
   fingers gave unreliable contacts that changed with every insertion.
-* The cartridge measured 4.2 V on the reader, below the 4.5 V minimum of the
-  flash and the CPLD. It works, but the cause has not been found yet.
 
 ## Versioning
 
