@@ -1,3 +1,8 @@
-# KiCad backup archives and autosaves
+# Build output (make testrom)
+build/
+# KiCad backup archives, autosaves and locks
 *-backups/
 _autosave-*
+*.lck
+*.kicad_sch-bak
+*.kicad_pcb-bak
