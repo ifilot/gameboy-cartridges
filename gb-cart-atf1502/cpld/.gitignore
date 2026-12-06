@@ -1,0 +1,16 @@
+# WinCUPL intermediates: keep gbflash.pld, gbflash.si and gbflash.jed
+*.abs
+*.doc
+*.fit
+*.io
+*.lst
+*.mx
+*.pin
+*.pla
+*.sim
+*.so
+*.tt2
+*.tt3
+*.tmv
+*.vt
+*.wo

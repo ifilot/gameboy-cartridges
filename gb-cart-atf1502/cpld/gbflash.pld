@@ -1,0 +1,81 @@
+Name      gbflash;
+PartNo    U1;
+Date      2026-12-05;
+Revision  01;
+Designer  ifilot;
+Company   kakuro-gb;
+Assembly  gb-cart;
+Location  U1;
+Device    f1502isptqfp44;
+
+/*
+ * Mapper for the gb-cart board: an ATF1502AS (TQFP-44) next to an
+ * SST39SF010/020/040 flash. The flash has CE# = A15 and OE# = RD wired
+ * directly, so this chip only supplies the upper flash address lines
+ * FA14..FA18 and the flash write enable FWE.
+ *
+ * Reading (MBC1-like, 5 bit bank register, 32 x 16 KiB = 512 KiB):
+ *   0x0000-0x3FFF  always flash bank 0
+ *   0x4000-0x7FFF  flash bank BANK, where a BANK of 0 reads as 1
+ *
+ * Bank register: a write to 0x2000-0x27FF latches D0..D4 on the rising edge
+ * of WR. RESET clears it, so a cold start maps bank 1 at 0x4000 like a
+ * plain 32 KiB ROM-only cartridge. The window stops at 0x27FF so that the
+ * flash unlock address 0x2AAA lies outside it: the command sequence never
+ * disturbs the bank register.
+ *
+ * Writing to the flash (WE# low) happens on
+ *   - a Game Boy write to 0x0000-0x7FFF outside the register window, or
+ *   - AUDIO (cartridge pin 31) pulled low by an external flasher.
+ * Register writes never reach the flash. The flash's own software data
+ * protection (AA/55 unlock) guards against stray writes.
+ *
+ * SST39SF0x0 commands only look at flash A0..A14, so from the Game Boy:
+ *   0x5555 (needs flash A14 = 1)  write at 0x5555 with an odd bank selected
+ *   0x2AAA (needs flash A14 = 0)  write at 0x2AAA
+ */
+
+/* ---------------------------------------------------------------- inputs */
+PIN 12 = A11;
+PIN 13 = A12;
+PIN 14 = A13;
+PIN 15 = A14;
+PIN 18 = A15;
+PIN [19..23] = [D0..4];
+PIN 40 = WR_N;      /* GCLK2: register clock                              */
+PIN 39 = RESET_N;   /* GCLR                                               */
+PIN 34 = AUDIO_N;   /* flasher write enable, 47k pull-up on the board     */
+
+/* --------------------------------------------------------------- outputs */
+PIN 33 = FA14;
+PIN 25 = FA15;
+PIN 27 = FA16;
+PIN 31 = FA17;
+PIN 28 = FA18;
+PIN 30 = FWE_N;     /* flash WE#, 10k pull-up on the board                */
+
+/* ----------------------------------------------------------------- logic */
+NODE [B0..4];       /* bank register */
+
+REGSEL = !A15 & !A14 & A13 & !A12 & !A11;          /* 0x2000-0x27FF */
+
+[B0..4].d  = [D0..4];
+[B0..4].ck = WR_N;                                 /* rising edge of WR */
+[B0..4].ce = REGSEL;
+[B0..4].ar = !RESET_N;
+
+BZERO = !B0 & !B1 & !B2 & !B3 & !B4;               /* bank 0 reads as 1 */
+
+FA14 = A14 & (B0 # BZERO);
+FA15 = A14 & B1;
+FA16 = A14 & B2;
+FA17 = A14 & B3;
+FA18 = A14 & B4;
+
+FWE_N = !( (!WR_N & !A15 & !REGSEL) # !AUDIO_N );
+
+/* ---------------------------------------------------------------- fitter */
+PROPERTY ATMEL {preassign = keep};
+PROPERTY ATMEL {JTAG = ON};
+PROPERTY ATMEL {TDI_pullup = ON};
+PROPERTY ATMEL {TMS_pullup = ON};

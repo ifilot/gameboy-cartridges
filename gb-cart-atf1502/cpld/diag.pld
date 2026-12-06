@@ -1,0 +1,37 @@
+Name      diag;
+PartNo    U1;
+Date      2026-12-05;
+Revision  01;
+Designer  ifilot;
+Company   kakuro-gb;
+Assembly  gb-cart;
+Location  U1;
+Device    f1502isptqfp44;
+
+/*
+ * Diagnostic image for the gb-cart board: the CPLD stays out of the way.
+ * Flash WE# is held high (no writes possible), FA14 follows A14 and
+ * FA15..FA18 are low, so the flash reads as a plain 32 KiB ROM. If the
+ * cartridge still does not answer reads with this image, the fault is
+ * not in the CPLD.
+ */
+
+PIN 15 = A14;
+PIN 33 = FA14;
+PIN 25 = FA15;
+PIN 27 = FA16;
+PIN 31 = FA17;
+PIN 28 = FA18;
+PIN 30 = FWE_N;
+
+FA14  = A14;
+FA15  = 'b'0;
+FA16  = 'b'0;
+FA17  = 'b'0;
+FA18  = 'b'0;
+FWE_N = 'b'1;
+
+PROPERTY ATMEL {preassign = keep};
+PROPERTY ATMEL {JTAG = ON};
+PROPERTY ATMEL {TDI_pullup = ON};
+PROPERTY ATMEL {TMS_pullup = ON};
