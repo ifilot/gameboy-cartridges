@@ -7,6 +7,11 @@ Writable Game Boy cartridges with SST39SF0x0 flash. Write them with the
 [Gameboy Cartridge Reader](https://github.com/ifilot/gameboy-cartridge-reader)
 and its [GUI and command-line tools](https://github.com/ifilot/gameboy-cartridge-reader-gui).
 
+<p align="center">
+  <img src="img/render-sst39sf010-hero.png" width="49%" alt="The 32 KiB cartridge board with its SST39SF010 in TSOP32">
+  <img src="img/render-atf1502-hero.png" width="49%" alt="The 512 KiB cartridge board with the ATF1502AS CPLD and the flash">
+</p>
+
 | Cartridge | ROM | Mapper | Write with | Current |
 |---|---|---|---|---|
 | [gb-cart-sst39sf010](gb-cart-sst39sf010/) | 32 KiB, ROM only | none | GUI | board rev 4 |
@@ -18,13 +23,19 @@ The simplest writable cartridge: an SST39SF010 in a TSOP32 or PLCC32 package,
 with no bank switching, for 32 KiB games. It uses the fast erase and write of
 the SST39SF010, which makes it handy for prototyping and homebrew games.
 
-<img src="img/gameboy-writeable-cartridge.png" style="width: 50%;" alt="Writable cartridge">
+<p align="center">
+  <img src="img/render-sst39sf010-top.png" width="41%" alt="Top of the board, with the TSOP32 fitted and the PLCC32 footprint left empty">
+</p>
 
 ## gb-cart-atf1502: 512 KiB with a CPLD mapper
 
 An SST39SF010/020/040 (128, 256 or 512 KiB) with an ATF1502AS (TQFP-44) as
 the mapper. The Game Boy can write the flash too, so games can keep save data
 in flash.
+
+<p align="center">
+  <img src="img/render-atf1502-top.png" width="41%" alt="Top of the board: the ATF1502AS, the SST39SF0x0 and the pads of the 2x3 JTAG header">
+</p>
 
 | Folder | Contents |
 |---|---|
@@ -99,3 +110,25 @@ Each cartridge has a changelog that lists its board revisions and, for the
 ATF1502, which board revisions each CPLD version fits (its pin assignment
 follows the board): [gb-cart-sst39sf010](gb-cart-sst39sf010/CHANGELOG.md),
 [gb-cart-atf1502](gb-cart-atf1502/CHANGELOG.md).
+
+## Renders
+
+The board images are rendered from the KiCad designs, so they can be
+regenerated after a change to a board:
+
+```sh
+python3 render/render.py                    # both boards, hero and top view
+python3 render/render.py --boards atf1502 --views hero --samples 64 --width 800
+```
+
+The script exports each board and its 3D models with `kicad-cli` (KiCad 10),
+turns the copper, mask and silkscreen layers into textures, and renders the
+scene in Blender 4.5 with Cycles on an NVIDIA GPU (OptiX or CUDA). It writes
+`img/render-<board>-<view>.png`. The renders show the boards at their real
+1.0 mm thickness (the files say 1.6 mm), the flash as a 1 mm TSOP (KiCad's
+model is 1.7 mm tall), the sst39sf010 board with only the TSOP32 fitted, and
+the atf1502 board without its JTAG header, which is only needed to program
+the CPLD. The pads are gold (ENIG), as the edge fingers need; `--finish
+hasl` shows them tinned. On WSL it uses the Windows installs of KiCad and
+Blender; elsewhere, set `KICAD_CLI` and `BLENDER` if they are not on the
+`PATH`. It also needs `rsvg-convert` (or Inkscape) and Pillow.
