@@ -5,21 +5,23 @@
       "Application": "Pcbnew",
       "Version": "10.0.3"
     },
-    "CreationDate": "2026-11-20T21:38:33+01:00"
+    "CreationDate": "2026-12-08T22:32:30+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "gb-cart",
       "GUID": "67622d63-6172-4742-9e6b-696361645f70",
-      "Revision": "rev?"
+      "Revision": "2"
     },
     "Size": {
       "X": 51.55,
       "Y": 61.15
     },
     "LayerNumber": 2,
-    "BoardThickness": 1.6,
-    "Finish": "None"
+    "BoardThickness": 1.0,
+    "Finish": "ENIG",
+    "EdgeConnector": true,
+    "EdgeConnectorBevelled": false
   },
   "DesignRules": [
     {
@@ -100,7 +102,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 1.51,
+      "Thickness": 0.91,
       "Material": "FR4",
       "Name": "F.Cu/B.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to B.Cu)"

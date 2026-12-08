@@ -19,6 +19,14 @@ fits.
 
 ## Board
 
+### rev 2 - 2026-12-08
+
+- Mirrored the routing around the mounting hole, added the Shutter silkscreen,
+  and aligned the pin labels with the gold fingers.
+- Moved the continuous front solder-mask opening into the edge-connector
+  footprint.
+- Specified a 1.0 mm board with an ENIG finish for the gold contacts.
+
 ### rev 1 - 2026-11-20
 
 The first board: an ATF1502AS (TQFP-44) as the mapper, an SST39SF010, 020
@@ -28,13 +36,11 @@ Known issue: the edge fingers are bare copper, and the contacts were
 unreliable and changed with every insertion. Rev 2 needs gold fingers (ENIG
 or hard gold).
 
-Planned for rev 2: gold edge fingers and "rev2" on the silkscreen.
-
 ## CPLD logic
 
 ### [1.0.0] - unreleased
 
-Boards: rev 1.
+Boards: rev 1 and rev 2.
 
 - Bank register at 0x2000-0x27FF (D0-D4, latched on the rising edge of WR,
   cleared by RESET); bank 0 selects bank 1.

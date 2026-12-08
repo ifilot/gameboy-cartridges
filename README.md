@@ -14,8 +14,8 @@ and its [GUI and command-line tools](https://github.com/ifilot/gameboy-cartridge
 
 | Cartridge | ROM | Mapper | Write with | Current |
 |---|---|---|---|---|
-| [gb-cart-sst39sf010](gb-cart-sst39sf010/) | 32 KiB, ROM only | none | GUI | board rev 4 |
-| [gb-cart-atf1502](gb-cart-atf1502/) | up to 512 KiB, 32 banks | ATF1502AS CPLD | `cartflash` | board rev 1, CPLD 1.0.0 |
+| [gb-cart-sst39sf010](gb-cart-sst39sf010/) | 32 KiB, ROM only | none | GUI | board rev 5 |
+| [gb-cart-atf1502](gb-cart-atf1502/) | up to 512 KiB, 32 banks | ATF1502AS CPLD | `cartflash` | board rev 2, CPLD 1.0.0 |
 
 ## gb-cart-sst39sf010: 32 KiB, no mapper
 
@@ -124,8 +124,8 @@ python3 render/render.py --boards atf1502 --views hero --samples 64 --width 800
 The script exports each board and its 3D models with `kicad-cli` (KiCad 10),
 turns the copper, mask and silkscreen layers into textures, and renders the
 scene in Blender 4.5 with Cycles on an NVIDIA GPU (OptiX or CUDA). It writes
-`img/render-<board>-<view>.png`. The renders show the boards at their real
-1.0 mm thickness (the files say 1.6 mm), the flash as a 1 mm TSOP (KiCad's
+`img/render-<board>-<view>.png`. The renders show the boards at their specified
+1.0 mm thickness, the flash as a 1 mm TSOP (KiCad's
 model is 1.7 mm tall), the sst39sf010 board with only the TSOP32 fitted, and
 the atf1502 board without its JTAG header, which is only needed to program
 the CPLD. The pads are gold (ENIG), as the edge fingers need; `--finish

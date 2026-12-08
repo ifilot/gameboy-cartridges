@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 LAYERS = ["F.Cu", "F.Mask", "F.SilkS", "B.Cu", "B.Mask", "B.SilkS"]
 PX_PER_MM = 64
-THICKNESS_MM = 1.0  # the boards are made 1.0 mm thick (the Fab note), the files say 1.6
+THICKNESS_MM = 1.0  # nominal fabrication thickness for both cartridges
 
 # KiCad's TSOP-I-32 model is 1.7 mm tall with a 1.5 mm body; the SST39SF0x0
 # is 1.0 mm. Its height is scaled by this factor, leads and all.

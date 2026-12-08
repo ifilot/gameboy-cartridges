@@ -6,6 +6,13 @@ are tagged `sst39sf010-revN`.
 
 ## Board
 
+### rev 5 - 2026-12-08
+
+- Mirrored the routing around the mounting hole, added Shutter below the
+  mushroom silkscreen, and aligned the pin labels with the gold fingers.
+- Restored the ground thermal relief at PLCC footprint U1 pad 16.
+- Specified a 1.0 mm board with an ENIG finish for the gold contacts.
+
 ### rev 4 - 2024-03-23
 
 A 32 KiB ROM-only cartridge: an SST39SF010 in PLCC-32 or TSOP-32 (an

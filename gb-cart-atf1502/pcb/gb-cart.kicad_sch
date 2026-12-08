@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Gameboy Cartridge 512k (ATF1502AS)")
-		(date "2026-11-20")
-		(rev "1")
+		(date "2026-12-08")
+		(rev "2")
 	)
 	(lib_symbols
 		(symbol "CPLD_Microchip:ATF1502ASL-xAx44"

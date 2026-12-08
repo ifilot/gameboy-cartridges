@@ -6,8 +6,8 @@
 
   (title_block
     (title "Gameboy Cartridge 32k")
-    (date "2024-03-23")
-    (rev "4")
+    (date "2026-12-08")
+    (rev "5")
   )
 
   (lib_symbols
